@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haftalık Ders Programı</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Modern font seçimi -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Haftalık Ders Programı</h1>
+            <p>Hücrelere tıklayarak ders ekleyebilir veya çıkarabilirsiniz</p>
+        </header>
+        
+        <div class="schedule-container">
+            <table class="schedule-table">
+                <thead>
+                    <tr>
+                        <th class="time-col">Saat / Ders</th>
+                        <th>Pazartesi</th>
+                        <th>Salı</th>
+                        <th>Çarşamba</th>
+                        <th>Perşembe</th>
+                        <th>Cuma</th>
+                    </tr>
+                </thead>
+                <tbody id="schedule-body">
+                    <!-- Satırlar JavaScript ile oluşturulacak (8 Ders) -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Düzenleme / Ekleme Modalı -->
+    <div class="modal-overlay" id="edit-modal">
+        <div class="modal-content">
+            <h2 id="modal-title">Ders Düzenle</h2>
+            <div class="form-group">
+                <label for="subject-name">Ders Adı:</label>
+                <input type="text" id="subject-name" placeholder="Örn: Matematik, Fizik..." autocomplete="off">
+            </div>
+            <div class="form-group">
+                <label>Hücre Rengi:</label>
+                <div class="color-picker" id="color-picker">
+                    <!-- Renk seçenekleri -->
+                    <div class="color-swatch active" style="background-color: rgba(255, 255, 255, 0.1);" data-color="rgba(255, 255, 255, 0.1)"></div>
+                    <div class="color-swatch" style="background-color: rgba(255, 107, 107, 0.4);" data-color="rgba(255, 107, 107, 0.4)"></div>
+                    <div class="color-swatch" style="background-color: rgba(78, 205, 196, 0.4);" data-color="rgba(78, 205, 196, 0.4)"></div>
+                    <div class="color-swatch" style="background-color: rgba(69, 183, 209, 0.4);" data-color="rgba(69, 183, 209, 0.4)"></div>
+                    <div class="color-swatch" style="background-color: rgba(150, 206, 180, 0.4);" data-color="rgba(150, 206, 180, 0.4)"></div>
+                    <div class="color-swatch" style="background-color: rgba(255, 217, 61, 0.3);" data-color="rgba(255, 217, 61, 0.3)"></div>
+                    <div class="color-swatch" style="background-color: rgba(255, 159, 67, 0.4);" data-color="rgba(255, 159, 67, 0.4)"></div>
+                    <div class="color-swatch" style="background-color: rgba(155, 89, 182, 0.4);" data-color="rgba(155, 89, 182, 0.4)"></div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-delete" id="btn-delete">Sil</button>
+                <button class="btn btn-cancel" id="btn-cancel">İptal</button>
+                <button class="btn btn-save" id="btn-save">Kaydet</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Saat Düzenleme Modalı -->
+    <div class="modal-overlay" id="time-modal">
+        <div class="modal-content">
+            <h2>Ders Saati Düzenle</h2>
+            <div class="form-group">
+                <label for="time-input">Saat Aralığı:</label>
+                <input type="text" id="time-input" placeholder="Örn: 08:30 - 09:10" autocomplete="off">
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-cancel" id="time-btn-cancel">İptal</button>
+                <button class="btn btn-save" id="time-btn-save">Kaydet</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
